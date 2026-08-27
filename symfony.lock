@@ -1,11 +1,14 @@
 {
     "api-platform/core": {
         "version": "4.3",
+
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
             "version": "4.0",
+
             "ref": "cb9e6b8ceb9b62f32d41fc8ad72a25d5bd674c6d"
+
         },
         "files": [
             "./config/packages/api_platform.yaml",
@@ -86,7 +89,9 @@
         ]
     },
     "symfony/console": {
+
         "version": "7.4",
+
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
@@ -111,12 +116,14 @@
         ]
     },
     "symfony/framework-bundle": {
+
         "version": "7.4",
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
             "version": "7.4",
             "ref": "d5dcd308c8becd725c9d8b91e31aab1ff0bbc30b"
+
         },
         "files": [
             "./config/packages/cache.yaml",
@@ -126,8 +133,10 @@
             "./config/services.yaml",
             "./public/index.php",
             "./src/Controller/.gitignore",
+
             "./src/Kernel.php",
             "./.editorconfig"
+
         ]
     },
     "symfony/maker-bundle": {
@@ -139,6 +148,7 @@
             "ref": "fadbfe33303a76e25cb63401050439aa9b1a9c7f"
         }
     },
+
     "symfony/property-info": {
         "version": "7.4",
         "recipe": {
@@ -158,6 +168,7 @@
             "branch": "main",
             "version": "7.4",
             "ref": "bc94c4fd86f393f3ab3947c18b830ea343e51ded"
+
         },
         "files": [
             "./config/packages/routing.yaml",
@@ -165,12 +176,14 @@
         ]
     },
     "symfony/security-bundle": {
+
         "version": "7.4",
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
             "version": "7.4",
             "ref": "c42fee7802181cdd50f61b8622715829f5d2335c"
+
         },
         "files": [
             "./config/packages/security.yaml",
@@ -178,7 +191,9 @@
         ]
     },
     "symfony/twig-bundle": {
+
         "version": "7.4",
+
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
@@ -190,8 +205,10 @@
             "./templates/base.html.twig"
         ]
     },
+
     "symfony/validator": {
         "version": "7.4",
+
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",

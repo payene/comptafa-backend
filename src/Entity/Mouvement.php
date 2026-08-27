@@ -3,8 +3,10 @@
 namespace App\Entity;
 
 use App\Repository\MouvementRepository;
+
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
+
 
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
@@ -34,6 +36,7 @@ class Mouvement
     #[Assert\NotBlank]
     #[Assert\Positive]
     private ?float $montant = null;
+
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]

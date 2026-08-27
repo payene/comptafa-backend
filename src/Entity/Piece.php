@@ -29,6 +29,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 use App\Repository\PieceRepository;
 
 
+
 #[ORM\Entity(repositoryClass: PieceRepository::class)]
 #[ApiResource(
     normalizationContext: ['groups' => ['piece:read']],
@@ -90,7 +91,6 @@ use App\Repository\PieceRepository;
         ),
     ],
 )]
-
 class Piece
 {
     #[ORM\Id]
@@ -296,5 +296,7 @@ class Piece
         return $this;
     }
 
+
     
+
 }

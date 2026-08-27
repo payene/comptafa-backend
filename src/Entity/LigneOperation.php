@@ -4,7 +4,9 @@ namespace App\Entity;
 
 use App\Repository\LigneOperationRepository;
 use ApiPlatform\Metadata\ApiResource;
+
 use ApiPlatform\Metadata\ApiProperty;
+
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;

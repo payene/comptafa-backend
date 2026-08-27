@@ -4,7 +4,9 @@ namespace App\Entity;
 
 use App\Repository\ClasseComptaRepository;
 use ApiPlatform\Metadata\ApiResource;
+
 use ApiPlatform\Metadata\ApiProperty;
+
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -43,6 +45,7 @@ class ClasseCompta
     #[ORM\Column(type: 'boolean', options: ['default' => true])]
     #[Groups(['classe_compta:read', 'classe_compta:write'])]
     private bool $estActif = true;
+
 
     #[ORM\OneToMany(mappedBy: 'classeCompta', targetEntity: CompteCompta::class)]
     #[Groups(['classe_compta:read'])]
@@ -119,7 +122,9 @@ class ClasseCompta
     {
         if (!$this->comptes->contains($compte)) {
             $this->comptes->add($compte);
+
             $compte->setClasseCompta($this);
+
         }
 
         return $this;
@@ -129,13 +134,17 @@ class ClasseCompta
     {
         if ($this->comptes->removeElement($compte)) {
             // set the owning side to null (unless already changed)
+
             if ($compte->getClasseCompta() === $this) {
                 $compte->setClasseCompta(null);
+
             }
         }
 
         return $this;
     }
 
+
     
+
 }

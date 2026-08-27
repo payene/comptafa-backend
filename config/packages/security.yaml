@@ -29,11 +29,13 @@ security:
             pattern: ^/api
             stateless: true
             jwt: ~
+
             # security: false 
             provider: app_user_provider
         dev:
             # Ensure dev tools and static assets are always allowed
             pattern: ^/(_profiler|_wdt|assets|build)/
+
             security: false
         main:
             lazy: true
@@ -60,6 +62,7 @@ when@test:
         password_hashers:
             # Password hashers are resource-intensive by design to ensure security.
             # In tests, it's safe to reduce their cost to improve performance.
+
             Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
                 algorithm: auto
                 cost: 4 # Lowest possible value for bcrypt
