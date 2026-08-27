@@ -34,7 +34,7 @@ use App\Repository\PieceRepository;
 #[ApiResource(
     normalizationContext: ['groups' => ['piece:read']],
     denormalizationContext: ['groups' => ['piece:write']],
-    // operations: [   
+    operations: [   
     //     new GetCollection(
     //         parameters: [
     //             // Filtre exact sur le numéro
@@ -72,17 +72,18 @@ use App\Repository\PieceRepository;
     //         paginationEnabled: true,
     //         paginationItemsPerPage: 10,
     //     ),
-    //     new Get(), // GET /api/pieces/{id}
-    //     new Post(), // POST /api/pieces
+        // new Get(), // GET /api/pieces/{id}
+        new Post(), // POST /api/pieces
     //     new Put(), // PUT /api/pieces/{id}
     //     new Patch(), // PATCH /api/pieces/{id}
-    //     new Delete(), // DELETE /api/pieces/{id}
-    // ],
+        new Delete(), // DELETE /api/pieces/{id}
+    ],
     security: "is_granted('ROLE_USER')"
 )]
 
 #[GetCollection(
     parameters: [
+        'id' => new QueryParameter(filter: new ExactFilter()),
         'numero' => new QueryParameter(filter: new ExactFilter()),
         'numero' => new QueryParameter(filter: new PartialSearchFilter()),
         'exercice' => new QueryParameter(
