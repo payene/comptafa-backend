@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Entity;
-
 
 use ApiPlatform\Doctrine\Orm\Filter\ComparisonFilter;
 use ApiPlatform\Doctrine\Orm\Filter\DateFilter;
@@ -17,6 +15,8 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\Delete;
 
+use Doctrine\DBAL\Types\Types;
+
 use ApiPlatform\Doctrine\Orm\Filter\IriFilter; // ← Pense à importer le filtre
 
 
@@ -28,68 +28,43 @@ use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 use App\Repository\PieceRepository;
 
-
-
 #[ORM\Entity(repositoryClass: PieceRepository::class)]
 #[ApiResource(
     normalizationContext: ['groups' => ['piece:read']],
     denormalizationContext: ['groups' => ['piece:write']],
     operations: [   
-    //     new GetCollection(
-    //         parameters: [
-    //             // Filtre exact sur le numéro
-    //             'numero' => new QueryParameter(
-    //                 filter: new ComparisonFilter(new ExactFilter()),
-    //                 property: 'numero',
-    //             ),
-    //             // // Filtre sur la date (after/before)
-    //             // 'datePiece' => new QueryParameter(
-    //             //     filter: new ComparisonFilter(new DateFilter()),
-    //             //     property: 'datePiece',
-    //             // ),
-    //             // // Filtre sur le montant (between, gt, lt)
-    //             // 'montantTotal' => new QueryParameter(
-    //             //     filter: new ComparisonFilter(new RangeFilter()),
-    //             //     property: 'montantTotal',
-    //             // ),
-    //             // // Filtre exact sur l'exercice
-    //             'exercice' => new QueryParameter(
-    //                 filter: new ComparisonFilter(new ExactFilter()),
-    //                 property: 'exercice',
-    //             ),
-    //             // // Filtre exact sur le type de journal
-    //             // 'typeJournal' => new QueryParameter(
-    //             //     filter: new ComparisonFilter(new ExactFilter()),
-    //             //     property: 'typeJournal',
-    //             // ),
-    //             // // Tri
-    //             // 'order' => new QueryParameter(
-    //             //     filter: new ComparisonFilter(new OrderFilter()),
-    //             //     property: 'order',
-    //             // ),
-    //         ],
-    //         // Pagination
-    //         paginationEnabled: true,
-    //         paginationItemsPerPage: 10,
-    //     ),
-        // new Get(), // GET /api/pieces/{id}
-        new Post(), // POST /api/pieces
-    //     new Put(), // PUT /api/pieces/{id}
-    //     new Patch(), // PATCH /api/pieces/{id}
-        new Delete(), // DELETE /api/pieces/{id}
-    ],
-    security: "is_granted('ROLE_USER')"
-)]
-
-#[GetCollection(
-    parameters: [
-        'id' => new QueryParameter(filter: new ExactFilter()),
-        'numero' => new QueryParameter(filter: new ExactFilter()),
-        'numero' => new QueryParameter(filter: new PartialSearchFilter()),
-        'exercice' => new QueryParameter(
-            filter: new IriFilter(), // ✅ Le bon filtre pour une relation
-            property: 'exercice',    // Le nom de la propriété dans ton entité Piece
+        new GetCollection(
+            parameters: [
+                'id' => new QueryParameter(filter: new ExactFilter()),
+                'numero' => new QueryParameter(filter: new PartialSearchFilter()), // Recherche partielle
+                'numeroExact' => new QueryParameter(
+                    filter: new ExactFilter(),
+                    property: 'numero',
+                ),
+                'exercice' => new QueryParameter(
+                    filter: new IriFilter(),
+                    property: 'exercice',
+                ),
+                'datePiece' => new QueryParameter(
+                    filter: new DateFilter(),
+                    property: 'datePiece',
+                ),
+            ],
+            extraProperties: ['doctrine_mongodb' => ['enabled' => true]],
         ),
+        new Get(
+            security: "is_granted('ROLE_USER') and object.deletedAt is null",
+        ),
+        new Delete(
+            security: "is_granted('ROLE_USER')",
+        ),
+        // new Patch(
+        //     uriTemplate: '/api/pieces/{id}/soft-delete',
+        //     controller: SoftDeleteController::class . '::softDeletePiece',
+        //     security: "is_granted('ROLE_USER')",
+        //     name: 'soft_delete_piece',
+        // ),
+        new Post(),
     ],
 )]
 class Piece
@@ -145,6 +120,11 @@ class Piece
     #[ORM\OneToMany(mappedBy: 'piece', targetEntity: LigneOperation::class, cascade: ['persist', 'remove'])]
     #[Groups(['piece:read'])]
     private Collection $lignes;
+
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    #[Groups(['piece:read'])]
+    private ?\DateTimeImmutable $deletedAt = null;
+
 
     public function __construct()
     {
@@ -297,6 +277,23 @@ class Piece
         return $this;
     }
 
+    // Getter/Setter
+    public function getDeletedAt(): ?\DateTimeImmutable
+    {
+        return $this->deletedAt;
+    }
+
+    public function setDeletedAt(?\DateTimeImmutable $deletedAt): self
+    {
+        $this->deletedAt = $deletedAt;
+        return $this;
+    }
+
+    public function isDeleted(): bool
+    {
+        return $this->deletedAt !== null;
+    }
+    
 
     
 

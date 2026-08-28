@@ -20,6 +20,11 @@ services:
     App\:
         resource: '../src/'
 
+    # App\Doctrine\Extension\SoftDeleteExtension:
+    #     tags:
+    #         - { name: api_platform.doctrine.orm.query_extension.collection }
+    #         - { name: api_platform.doctrine.orm.query_extension.item }
+
 
 
     # add more service definitions when explicit configuration is needed
