@@ -53,7 +53,7 @@ use App\Repository\PieceRepository;
             extraProperties: ['doctrine_mongodb' => ['enabled' => true]],
         ),
         new Get(
-            security: "is_granted('ROLE_USER') and object.deletedAt is null",
+            security: "is_granted('ROLE_USER') and object.getDeletedAt() === null",
         ),
         new Delete(
             security: "is_granted('ROLE_USER')",
@@ -122,7 +122,7 @@ class Piece
     private Collection $lignes;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
-    #[Groups(['piece:read'])]
+    #[Groups(['piece:read', 'piece:write'])]
     private ?\DateTimeImmutable $deletedAt = null;
 
 
